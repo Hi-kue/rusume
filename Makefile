@@ -1,7 +1,9 @@
 # README
 # *=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
-# Shortcuts for the scripts in scripts/. Every script
-# is Bash, so on Windows run make from Git Bash.
+# This Makefile is rusumes codebase Makefile. 
+# The idea is to have a file that reduces the
+# need for writing complex large commands, and
+# instead run make.
 #
 # Current File: Makefile
 # Commands: run 'make help'
