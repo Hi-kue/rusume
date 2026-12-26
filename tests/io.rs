@@ -76,3 +76,17 @@ fn write_site_needs_public_folder() {
     assert!(err.contains("public"), "{err:?}");
     assert!(!root.join("dist/index.html").exists());
 }
+
+#[test]
+fn load_accepts_commented_template() {
+    let template = concat!(env!("CARGO_MANIFEST_DIR"), "/candidate.jsonc");
+    let c = load(template.as_ref()).unwrap();
+    assert_eq!(c.profile.links.github, "https://github.com/johndoe");
+}
+
+#[test]
+fn load_keeps_slashes_inside_strings() {
+    let json = FIXTURE.replace("Deep bullet", r#"Said \"hi\" // still text"#);
+    let c = load(&json_file("slashes", &json)).unwrap();
+    assert_eq!(c.experience[1].technical[0], r#"Said "hi" // still text"#);
+}

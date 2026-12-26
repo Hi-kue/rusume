@@ -11,7 +11,7 @@
 //!
 //! Create the candidate.json file using `cp`.
 //!
-//! $ cp candidate.jsonrc candidate.json
+//! $ cp candidate.jsonc candidate.json
 //!
 //! Populate the candidate.json file with content.
 //!
@@ -38,8 +38,9 @@ use crate::types::Candidate;
 pub fn load(path: &Path) -> Result<Candidate, String> {
     let text = fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
     // NOTE: Some Windows editors save a byte order mark, which serde_json rejects.
-    let json = text.trim_start_matches('\u{feff}');
-    serde_json::from_str(json).map_err(|e| format!("{}: {e}", path.display()))
+    let text = text.trim_start_matches('\u{feff}');
+    let json: Vec<&str> = text.lines().map(strip_comment).collect();
+    serde_json::from_str(&json.join("\n")).map_err(|e| format!("{}: {e}", path.display()))
 }
 
 /// NOTE:
@@ -74,4 +75,19 @@ fn copy_dir(from: &Path, to: &Path) -> Result<(), String> {
         }
     }
     Ok(())
+}
+
+/// NOTE: Cuts a `//` comment off the end of a line, but keeps slashes inside strings, such as https://.
+fn strip_comment(line: &str) -> &str {
+    let (mut in_string, mut escaped) = (false, false);
+    for (i, c) in line.char_indices() {
+        match c {
+            _ if escaped => escaped = false,
+            '\\' if in_string => escaped = true,
+            '"' => in_string = !in_string,
+            '/' if !in_string && line[i..].starts_with("//") => return &line[..i],
+            _ => {}
+        }
+    }
+    line
 }
