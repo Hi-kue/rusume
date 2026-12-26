@@ -89,7 +89,7 @@ Each job has two lists of bullets, one for each resume:
 
 | Command | What it does |
 | --- | --- |
-| `cargo run` | Builds the site into `dist/`. |
+| `make run` | Builds the site into `dist/`, without cleaning or checks. |
 | `make test` | Runs the tests. |
 | `make build` | Cleans, runs every check, then builds. |
 | `make deploy` | Does everything `make build` does, then publishes to Cloudflare Pages. |

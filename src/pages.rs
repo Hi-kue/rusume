@@ -222,7 +222,7 @@ pub fn bold(text: &str) -> Html {
     }
 }
 
-/// NOTE: Turns `2025-08` into `08/2025` and `present` into `Current`. Anything else is shown as typed.
+/// NOTE: Turns `2025-08` into `08/2025` and `Present` into `Current`. Anything else is shown as typed.
 pub fn date(d: &str) -> String {
     let is_number = |s: &str, len| s.len() == len && s.bytes().all(|b| b.is_ascii_digit());
     match d.split_once('-') {

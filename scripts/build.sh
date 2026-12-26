@@ -2,10 +2,9 @@
 
 # README
 # *=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
-# This script compiles the rusume crate to wasm
-# (wasm32-unknown-unknown) and stages the output in
-# dist/, the directory Cloudflare Pages serves (SEE:
-# pages_build_output_dir in wrangler.toml).
+# This script checks the code, then builds the site
+# into dist/, the directory Cloudflare Pages serves
+# (SEE: pages_build_output_dir in wrangler.toml).
 #
 # Compat: Linux             AND
 #         macOS (Bash 3.2+) AND
@@ -21,9 +20,6 @@ source "$SCRIPT_DIR/logs.sh"
 
 set -eo pipefail
 
-TARGET="wasm32-unknown-unknown"
-WASM="target/$TARGET/release/rusume.wasm"
-DIST="dist"
 DRY_RUN=false
 STEP=0
 TOTAL=0
@@ -31,13 +27,12 @@ TOTAL=0
 usage() {
     info "Usage: ./scripts/build.sh [options]"
     info "Steps:"
-    info "  1. Ensure the $TARGET target is installed   (rustup target add)"
-    info "  2. Format check                              (cargo fmt --check)"
-    info "  3. Lint                                      (cargo clippy, warnings are errors)"
-    info "  4. Release build to wasm                     (cargo build --release --target $TARGET)"
-    info "  5. Stage the wasm and static assets in $DIST/"
+    info "  1. Format check   (cargo fmt --check)"
+    info "  2. Lint           (cargo clippy, warnings are errors)"
+    info "  3. Tests          (cargo test)"
+    info "  4. Build dist/    (cargo run --release)"
     info "Options:"
-    info "  --skip-checks       Skip steps 2 and 3 (fast local build, never for production)"
+    info "  --skip-checks       Skip steps 1 to 3 (fast local build, never for production)"
     info "  --dry-run           Log the build steps without running them"
     info "  --help, -h          Show this help message"
     info "Examples:"
@@ -59,19 +54,6 @@ run_step() {
         exit 1
     fi
     success "(${STEP}/${TOTAL}) ${label} passed."
-}
-
-ensure_target() {
-    rustup target list --installed | grep -qx "$TARGET" || rustup target add "$TARGET"
-}
-
-stage_dist() {
-    if [[ ! -f "$WASM" ]]; then
-        error "Missing build output: $WASM"
-        return 1
-    fi
-    mkdir -p "$DIST"
-    cp "$WASM" styles.css "$DIST/"
 }
 
 main() {
@@ -100,32 +82,29 @@ main() {
 
     cd "$ROOT_DIR"
 
-    for tool in cargo rustup; do
-        if ! command -v "$tool" >/dev/null 2>&1; then
-            error "Missing required tool: $tool. Install Rust from https://rustup.rs"
-            exit 1
-        fi
-    done
-
-    if $skip_checks; then
-        TOTAL=3
-        warn "Skipping format and lint checks. Do not deploy this build."
-    else
-        TOTAL=5
+    if ! command -v cargo >/dev/null 2>&1; then
+        error "Missing required tool: cargo. Install Rust from https://rustup.rs"
+        exit 1
     fi
 
-    info "Building 'rusume' for $TARGET..."
+    if $skip_checks; then
+        TOTAL=1
+        warn "Skipping format, lint and test checks. Do not deploy this build."
+    else
+        TOTAL=4
+    fi
 
-    run_step "Ensure $TARGET target" ensure_target
+    info "Building 'rusume'..."
+
     $skip_checks || run_step "Format check" cargo fmt --check
-    $skip_checks || run_step "Lint" cargo clippy --release --target "$TARGET" -- -D warnings
-    run_step "Release build" cargo build --release --target "$TARGET"
-    run_step "Stage $DIST/" stage_dist
+    $skip_checks || run_step "Lint" cargo clippy --release --all-targets -- -D warnings
+    $skip_checks || run_step "Tests" cargo test --release
+    run_step "Build dist/" cargo run --release
 
     if $DRY_RUN; then
         info "Dry-run complete. Nothing was built."
     else
-        success "Built 'rusume' successfully. Output is in $DIST/."
+        success "Built 'rusume' successfully. Output is in dist/."
     fi
 }
 
