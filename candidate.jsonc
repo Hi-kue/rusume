@@ -1,0 +1,190 @@
+{
+    "_meta": {
+        "name": "", // Name of the candidate.
+        "purpose": "Canonical, structured store of the candidate's real experience in JSON format.",
+        "policy": "If refactored with an agent, adhere to the following: never invent metrics, tools employers, dates, or credentials. Resume bullets should carry little numbers (qualitative why only); quantified outcomes belong in cover letters or for speaking in interviews. ",
+        "lastUpdated": "2026-12-24"
+    },
+    "profile": {
+        "fullName": "John Doe", // Full name of the candidate.
+        "preferredName": "JD", // Preferred name of the candidate (optional).
+        "headline": "Software Engineer", // Headline which is similar to role or ideal role like Principle Software Engineer, Software Engineer, Systems Engineer, etc.
+        "location": "", // General location of the candidate like Ottowa, ON, Canada.
+        "email": "john.doe@gmail.com", // Email of the candidate, best to use a more professional non-gmail domain if you can.
+        "phone": "+1 647-509-7475", // Phone number of the candidate with 3 digit area code for convenience.
+        "links": {
+            "linkedin": "https://www.linkedin.com/in/johndoe/", // LinkedIn profile of the candidate.
+            "github": "https://github.com/johndoe", // Github handle of the candidate.
+            "personalSite": "https://johndoe.dev/" // Personal website of the candidate, try to mask your website to be a little bit more professional outside of .vercel or .netlify domains.
+        },
+        "workAuthorization": {
+            "status": "Authorized to work in XYZ", // Authorization of the candidate.
+            "citizenship": "Canadian", // Whether you hold a citizenship or many and which ones.
+            "resumeText": "Authorized to work in Canada", // The authorization header of the candidate will show whats in resumeText.
+            "note": "Include the Canadian authorization statement in the header, never infer US work authorization." // Optional note for agents who are working on your resume, never infer or give employers assumptions. Always state everything.
+        }
+    },
+    "skills": {
+        "languages": [ // Languages of the candidate, preferable not to add TOO much.
+            "Python",
+            "Java",
+            "TypeScript",
+            "JavaScript",
+            "Go",
+            "SQL",
+            "HTML",
+            "CSS",
+            "Bash"
+        ],
+        "backend": [ // Backend tooling/frameworks/libraries of the candidate, preferably a couple.
+            "FastAPI",
+            "Spring Boot",
+            "Node.js",
+            "NestJS",
+            "REST",
+            "GraphQL",
+            "Kafka",
+            "RabbitMQ"
+        ],
+        "databases": [ // Databases of the candidate, preferably a couple.
+            "PostgreSQL",
+            "SQLite",
+            "MariaDB",
+            "DynamoDB",
+            "Redis"
+        ],
+        "frontend": [ // Frontend frameworks/libs of the candidate, preferably a couple.
+            "React",
+            "Next.js",
+            "React Native",
+            "TailwindCSS"
+        ],
+        "cloudInfrastructure": [ // Cloud providers/tooling/frameworks of the candidate, preferably a couple.
+            "AWS",
+            "GCP",
+            "DigitalOcean",
+            "Docker",
+            "Kubernetes",
+            "Linux (RHEL)",
+            "Xen Orchestra",
+            "Apache Guacamole",
+            "Cloudflare Workers",
+            "GitHub Actions",
+            "Jenkins",
+            "CI/CD",
+            "Pulumi",
+            "Terraform"
+        ],
+        "aiData": [ // AI providers/tooling/frameworks of the candidate, preferably a couple.
+            "LangChain",
+            "LangGraph",
+            "Langfuse",
+            "RAG",
+            "MCP",
+            "Pinecone",
+            "OpenAI",
+            "HuggingFace",
+            "OpenRouter",
+            "Deepgram",
+            "Gemini",
+            "LiveKit",
+            "FFmpeg",
+            "OpenCV"
+        ],
+        "toolsPractices": [ // Common software tools of the candidate, preferably a couple.
+            "Git",
+            "Jira",
+            "Linear",
+            "Agile Development",
+            "Leadership",
+            "Collaboration",
+            "Technical Documentation",
+            "Stripe",
+            "PostHog",
+            "Sentry",
+            "Semgrep",
+            "Mailcow"
+        ]
+    },
+    "experience": [ // Experience section for the candidate. This section is where you want to put all your previous roles and previous employment.
+        {
+            "id": "tarjam",
+            "company": "Tarjam",
+            "title": "Software Engineer",
+            "employmentType": "full-time",
+            "start": "2026-05",
+            "end": "present",
+            "location": "Remote",
+            "domain": "Real-time translation platform (B2B SaaS), built 0-to-1",
+            "overview": "Helped build a live-translation platform from the ground up (zero to one) serving 50+ languages. Active clients rely on it every week, including live translations for Jummah (Friday congregational prayers).",
+            "highlights": [
+                "Built a real-time translation platform from the ground up (0-to-1), shipping full-stack features in TypeScript, React, Node.js, and SQL.",
+                "Orchestrated low-latency WebRTC media on LiveKit with edge state on Cloudflare Workers, KV, and R2 to keep multilingual conversations in sync.",
+                "Integrated Stripe for billing, PostHog for product analytics, Sentry for error monitoring, and Semgrep for static analysis to raise release quality and shorten the debug loop.",
+                "Shipped the B2B platform through agile sprints across web, mobile, and infrastructure workstreams, unblocking enterprise onboarding and waitlist access.",
+                "Serve active clients every week, including live translations for Jummah (Friday congregational prayers), so real users depend on low-latency, reliable translation in production."
+            ],
+            "metrics": [
+                "50+ languages supported",
+                "15 enterprise clients",
+                "500+ waitlisted mobile users",
+                "500,000+ views within 15 days of launch"
+            ],
+            "tags": [
+                "TypeScript",
+                "React",
+                "Node.js",
+                "SQL",
+                "WebRTC",
+                "LiveKit",
+                "Cloudflare Workers",
+                "KV",
+                "R2",
+                "Stripe",
+                "PostHog",
+                "Sentry",
+                "Semgrep",
+                "0-to-1",
+                "real-time",
+                "B2B",
+                "agile"
+            ]
+        }
+    ],
+    "education": [ // Education block for the candidate. To add more, simply copy the previous education block and change its data.
+        {
+            "school": "College",
+            "location": "Toronto, ON, Canada",
+            "degree": "Advanced Diploma (3Y), Software Engineering Technology",
+            "graduated": "2025-08"
+        }
+    ],
+    "projects": [ // Projects list of the candidate, this is a list of projects that the candidate wants on their resume.
+        {
+            "name": "Brain Tumor Classification", // Title of the project, keep this simple and minimal titles are always better.
+            "date": "2024-11", // Date range for the candidate. Either a single date or a range like: "2024-10 to 2025-10".
+            "stack": [
+                "Python",
+                "Streamlit",
+                "TensorFlow",
+                "Keras",
+                "NumPy",
+                "Pandas"
+            ],
+            "note": "Commented out in the canonical base; available if a JD needs a portfolio/MRI project." // Note block for agents, its preferable not to have too provide too much information for your projects, rather hard solid links to deployed projects always are more valuable (after you get out of the HR gate ofc).
+        },
+        {
+            "name": "US-Bank Churn Prediction", // Title of the project, keep this simple and minimal titles are always better.
+            "date": "2024-10", // Date range for the candidate. Either a single date or a range like: "2024-10 to 2025-10".
+            "stack": [
+                "Python",
+                "Streamlit",
+                "NumPy",
+                "Pandas",
+                "Scikit-Learn",
+                "Flask"
+            ],
+            "note": "Commented out in the canonical base; available if a JD needs an ML/churn project." // Note block for agents, its preferable not to have too provide too much information for your projects, rather hard solid links to deployed projects always are more valuable (after you get out of the HR gate ofc).
+        }
+    ]
+}

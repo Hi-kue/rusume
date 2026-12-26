@@ -1,0 +1,83 @@
+\input{../preamble}
+
+\begin{document}
+
+%----------HEADING----------
+{\centering
+    \textbf{\Huge \scshape FULL-NAME} \\ \vspace{2pt} %-FULL-NAME
+    \small (+1) PHONE \textbar{} \href{mailto:EMAIL}{\underline{EMAIL}} \textbar{} %-PHONE, EMAIL
+    \href{LINKEDIN-URL}{\underline{LinkedIn}} \textbar{} %-LINKEDIN-URL
+    \href{GITHUB-URL}{\underline{GitHub}} \textbar{} %-GITHUB-URL
+    \href{SITE-URL}{\underline{Personal Site}} \\ \vspace{2pt} %-SITE-URL
+    \small Mississauga, ON, Canada %-LOCATION (candidate default; update on relocation)
+    %-WORK-AUTHORIZATION commented out until further notice (not applying to US roles)
+    % \small Mississauga, ON, Canada \textbar{} WORK-AUTHORIZATION
+\par}
+
+%-----------SUMMARY-----------
+\section{Summary}
+\resumeSummary{ %-SUMMARY-TEXT
+    SUMMARY-TEXT
+}
+
+%-----------TECHNICAL SKILLS-----------
+% Keep this short: 3-4 categories, 5-9 items each, tuned to the target role.
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}, itemsep=1.5pt, topsep=0.5pt, parsep=0pt]
+    \item \textbf{Languages}{: \textbf{LANGUAGES}} %-LANGUAGES
+    \item \textbf{Backend}{: \textbf{BACKEND}} %-BACKEND
+    \item \textbf{Cloud \& Infrastructure}{: \textbf{INFRASTRUCTURE}} %-INFRASTRUCTURE
+    \item \textbf{AI \& Data}{: \textbf{AI-DATA}} %-AI-DATA
+ \end{itemize}
+
+%-----------TECHNICAL EXPERIENCE-----------
+% Order: reverse-chronological.
+% Left block convention: Company \textbar{} \textbf{Job Title}
+% Mark non-full-time roles explicitly in the title: (Contract), (Part-time),
+% "Intern" (Internship), "Fellow" (Fellowship) -- capitalize the first letter.
+\section{Technical Experience}
+  \resumeSubHeadingListStart
+
+    %-EXPERIENCE-1-START
+    \resumeHeading
+      {COMPANY-1 \textbar{} \textbf{JOB-TITLE-1}}{START-DATE-1 - END-DATE-1}
+      \resumeItemListStart
+        \resumeItem{BULLET-1-1} %-EXPERIENCE-1-BULLET-1
+        \resumeItem{BULLET-1-2} %-EXPERIENCE-1-BULLET-2
+        \resumeItem{BULLET-1-3} %-EXPERIENCE-1-BULLET-3
+      \resumeItemListEnd
+    %-EXPERIENCE-1-END
+
+    %-EXPERIENCE-2-START
+    \resumeHeading
+      {COMPANY-2 \textbar{} \textbf{JOB-TITLE-2}}{START-DATE-2 - END-DATE-2}
+      \resumeItemListStart
+        \resumeItem{BULLET-2-1} %-EXPERIENCE-2-BULLET-1
+        \resumeItem{BULLET-2-2} %-EXPERIENCE-2-BULLET-2
+      \resumeItemListEnd
+    %-EXPERIENCE-2-END
+
+    %-EXPERIENCE-3-START
+    \resumeHeading
+      {COMPANY-3 \textbar{} \textbf{JOB-TITLE-3}}{START-DATE-3 - END-DATE-3}
+      \resumeItemListStart
+        \resumeItem{BULLET-3-1} %-EXPERIENCE-3-BULLET-1
+        \resumeItem{BULLET-3-2} %-EXPERIENCE-3-BULLET-2
+      \resumeItemListEnd
+      %-EXPERIENCE-3-SUB-START (optional second tenure at same employer)
+      \resumeSubHeading{JOB-TITLE-3-SUB}{START-DATE-3-SUB - END-DATE-3-SUB}
+      \resumeItemListStart
+        \resumeItem{BULLET-3-SUB-1} %-EXPERIENCE-3-SUB-BULLET-1
+      \resumeItemListEnd
+      %-EXPERIENCE-3-SUB-END
+    %-EXPERIENCE-3-END
+  \resumeSubHeadingListEnd
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeHeading
+      {COLLEGE, LOCATION \textbar{} DIPLOMA}{Graduated GRADUATION-DATE}
+  \resumeSubHeadingListEnd
+
+\end{document}
