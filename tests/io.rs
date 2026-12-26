@@ -4,7 +4,7 @@ use rusume::io::load;
 
 const FIXTURE: &str = include_str!("fixture.json");
 
-/// An empty folder of its own for each test, since tests run in parallel.
+/// NOTE: An empty folder of its own for each test, since tests run in parallel.
 fn temp_dir(test: &str) -> PathBuf {
     let dir = std::env::temp_dir().join(format!("rusume-{test}"));
     let _ = fs::remove_dir_all(&dir);
