@@ -161,7 +161,7 @@
             ]
         }
     ],
-    "education": [ // Education block for the candidate. To add more, simply copy the previous education block and change its data.
+    "education": [ // Education block for the candidate, never shown on the site. To add more, simply copy the previous education block and change its data.
         {
             "school": "College",
             "location": "Toronto, ON, Canada",

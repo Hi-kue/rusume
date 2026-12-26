@@ -20,7 +20,7 @@
 //! $ make test
 use maud::{DOCTYPE, Html, html};
 
-use crate::types::{Candidate, Education, Experience, Profile};
+use crate::types::{Candidate, Experience, Profile};
 
 // Home Page (Links to both /resume/overview and /resume)
 pub fn home(c: &Candidate) -> Html {
@@ -57,7 +57,6 @@ pub fn non_tech_resume(c: &Candidate) -> Html {
         &c.profile,
         "Resume Overview",
         html! {
-            (education(&c.education))
             (skills(&[
                 ("Languages", &s.languages),
                 ("Backend", &s.backend),
@@ -86,7 +85,6 @@ pub fn tech_resume(c: &Candidate) -> Html {
                 ("AI & Data", &s.ai_data),
                 ("Tools & Practices", &s.tools_practices),
             ]))
-            (education(&c.education))
         },
     )
 }
@@ -184,22 +182,6 @@ fn skills(groups: &[(&str, &[String])]) -> Html {
             ul {
                 @for (label, items) in groups.iter().filter(|(_, items)| !items.is_empty()) {
                     li { strong { (label) ":" } " " (items.join(", ")) }
-                }
-            }
-        }
-    }
-}
-
-fn education(schools: &[Education]) -> Html {
-    html! {
-        section #education {
-            h2 { "Education" }
-            @for school in schools {
-                article.entry {
-                    div.entry-head {
-                        h3 { (school.degree) ", " (school.school) ", " (school.location) }
-                        span.dates { "Graduated " (date(&school.graduated)) }
-                    }
                 }
             }
         }

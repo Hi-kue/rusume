@@ -20,7 +20,7 @@ fn non_tech_html() -> String {
 }
 
 /// NOTE: Checks that every part shows up, in the given order.
-fn assert_order(html: &str, parts: [&str; 3]) {
+fn assert_order(html: &str, parts: [&str; 2]) {
     let found = parts.map(|p| html.find(p).unwrap_or_else(|| panic!("{p} is missing")));
     assert!(found.is_sorted(), "{parts:?} are out of order: {found:?}");
 }
@@ -53,10 +53,12 @@ fn home_links_to_both_resumes() {
 }
 
 #[test]
-fn private_contact_never_rendered() {
+fn private_details_never_rendered() {
     for html in [home_html(), tech_html(), non_tech_html()] {
         assert!(!html.contains("private@example.com"));
         assert!(!html.contains("555-0100"));
+        assert!(!html.contains("Private College"));
+        assert!(!html.contains("Education"));
     }
     for html in [tech_html(), non_tech_html()] {
         assert!(html.contains("mailto:contact@example.dev"));
@@ -103,10 +105,9 @@ fn internship_is_merged() {
 
 #[test]
 fn section_order() {
-    let [experience, skills, education] =
-        [r#"id="experience""#, r#"id="skills""#, r#"id="education""#];
-    assert_order(&tech_html(), [experience, skills, education]);
-    assert_order(&non_tech_html(), [education, skills, experience]);
+    let [experience, skills] = [r#"id="experience""#, r#"id="skills""#];
+    assert_order(&tech_html(), [experience, skills]);
+    assert_order(&non_tech_html(), [skills, experience]);
 }
 
 #[test]

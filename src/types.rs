@@ -4,8 +4,9 @@
 //! expect the candidate.json file to have.
 //! Only the fields that the rusume uses are
 //! listed, anything else is ignored. Your
-//! private phone and email are left out on
-//! purpose so no page can ever show them.
+//! private phone, email and education are
+//! left out on purpose so no page can ever
+//! show them.
 //! Here are the steps to add a new field:
 //!
 //! Add the field to your candidate.json file.
@@ -30,7 +31,6 @@ pub struct Candidate {
     pub profile: Profile,
     pub skills: Skills,
     pub experience: Vec<Experience>,
-    pub education: Vec<Education>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -88,12 +88,4 @@ pub struct Experience {
 #[derive(Debug, Deserialize)]
 pub struct Internship {
     pub start: String,
-}
-
-#[derive(Debug, Deserialize)]
-pub struct Education {
-    pub school: String,
-    pub location: String,
-    pub degree: String,
-    pub graduated: String,
 }
