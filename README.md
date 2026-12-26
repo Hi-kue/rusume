@@ -80,7 +80,7 @@ Each job has two lists of bullets, one for each resume:
 
 - **Bold text:** put `**` on both sides of a word.
 - **Hide a job from one page:** set that page's list to `[]`.
-- **Mistakes:** if a field is missing or misspelled, the build stops, names the field, and gives the line where that section ends.
+- **Mistakes:** if a required field is missing or misspelled, the build stops, names the field, and gives the line where that section ends. `internship` is optional, so a typo there is ignored. Check the dates on the page.
 
 > [!IMPORTANT]
 > `candidate.json` is ignored by Git, so it stays on your computer. The site never shows the `email` and `phone` fields. It shows `publicEmail`, your location and your links. Anything you write in a bullet is public.

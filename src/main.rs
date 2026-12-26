@@ -14,14 +14,22 @@
 //! 4. Run rusume using `cargo run` or `make run`.
 use std::{path::Path, process::ExitCode};
 
-use rusume::io;
+use rusume::{io, pages};
 
 fn run() -> Result<(), String> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let candidate = io::load(&root.join("candidate.json"))?;
     println!("Loaded {} jobs.", candidate.experience.len());
-    io::write_site(root, &[])?; // NOTE: Pages should be written here from pages.rs.
-    Ok(())
+    let pages = [
+        ("index.html", pages::home(&candidate)),
+        ("resume/index.html", pages::tech_resume(&candidate)),
+        (
+            "resume/overview/index.html",
+            pages::non_tech_resume(&candidate),
+        ),
+        ("404.html", pages::not_found()),
+    ];
+    io::write_site(root, &pages)
 }
 
 fn main() -> ExitCode {
