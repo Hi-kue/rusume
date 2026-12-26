@@ -1,1 +1,247 @@
-/* TODO: Add css for styling the resume site. */
+:root {
+    --bg: #1e1e1e;
+    --fg: #fafafa;
+    --muted: #8c8c8c;
+    --underline: #ffffff4d;
+    --focus: #0a84ff;
+    --selection: #0a84ff57;
+    --scrollbar: #3a3a3c;
+    --scrollbar-hover: #505054;
+    color-scheme: dark;
+}
+
+*,
+::before,
+::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    max-width: 618px;
+    margin: 0 auto;
+    padding: 96px 24px 64px;
+    color: var(--fg);
+    font-family: "Satoshi", system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    animation: fade-in .4s ease-out;
+}
+
+h1,
+h2,
+h3 {
+    font-size: inherit;
+    font-weight: 500;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: underline 1px var(--underline);
+    text-underline-offset: 3px;
+    transition: text-decoration-color .2s;
+}
+
+a:hover {
+    text-decoration-color: currentColor;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+::selection {
+    background: var(--selection);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--scrollbar);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-hover);
+}
+
+.headline,
+.location,
+.dates,
+.card p,
+section > h2 {
+    color: var(--muted);
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 24px;
+    margin: 14px 0;
+}
+
+main,
+section + section {
+    margin-top: 31px;
+}
+
+section > h2 {
+    margin-bottom: 7px;
+    font-weight: inherit;
+}
+
+.cards {
+    display: grid;
+    gap: 14px;
+}
+
+.card {
+    text-decoration: none;
+}
+
+.card h2 {
+    text-decoration: underline 1px var(--underline);
+    transition: text-decoration-color .2s;
+}
+
+.card:hover h2 {
+    text-decoration-color: currentColor;
+}
+
+.entry + .entry {
+    margin-top: 18px;
+}
+
+.entry-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 16px;
+}
+
+.dates {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+}
+
+li {
+    padding: 2px 0;
+    text-wrap: pretty;
+}
+
+.entry ul {
+    margin-top: 4px;
+    padding-left: 16px;
+    list-style: disc;
+}
+
+.entry li::marker {
+    color: var(--muted);
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@media (min-width: 1024px) {
+    body {
+        padding-top: 120px;
+    }
+}
+
+@media (max-width: 480px) {
+    .entry-head {
+        display: block;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body {
+        animation: none;
+    }
+
+    a,
+    .card h2 {
+        transition: none;
+    }
+}
+
+@page {
+    margin: 0.5in;
+}
+
+@media print {
+    :root {
+        --bg: #fff;
+        --fg: #000;
+        --muted: #444;
+        --underline: #0006;
+        color-scheme: light;
+    }
+
+    body {
+        max-width: none;
+        padding: 0;
+        font-size: 10pt;
+        line-height: 1.35;
+        animation: none;
+    }
+
+    .links {
+        margin: 4pt 0;
+    }
+
+    main,
+    section + section {
+        margin-top: 12pt;
+    }
+
+    section > h2 {
+        margin-bottom: 3pt;
+    }
+
+    .entry + .entry {
+        margin-top: 8pt;
+    }
+
+    .entry-head {
+        display: flex;
+    }
+
+    .entry,
+    li {
+        break-inside: avoid;
+    }
+
+    h2,
+    .entry-head {
+        break-after: avoid;
+    }
+
+    li {
+        padding: 0;
+    }
+}
