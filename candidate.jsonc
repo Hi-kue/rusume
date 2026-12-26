@@ -11,7 +11,8 @@
         "headline": "Software Engineer", // Headline which is similar to role or ideal role like Principle Software Engineer, Software Engineer, Systems Engineer, etc.
         "location": "", // General location of the candidate like Ottowa, ON, Canada.
         "email": "john.doe@gmail.com", // Email of the candidate, best to use a more professional non-gmail domain if you can.
-        "phone": "+1 647-509-7475", // Phone number of the candidate with 3 digit area code for convenience.
+        "publicEmail": "contact@johndoe.dev", // The only email shown on the site. The "email" and "phone" fields are never shown.
+        "phone": "+1 999-999-9999", // Phone number of the candidate with 3 digit area code for convenience.
         "links": {
             "linkedin": "https://www.linkedin.com/in/johndoe/", // LinkedIn profile of the candidate.
             "github": "https://github.com/johndoe", // Github handle of the candidate.
@@ -124,6 +125,15 @@
                 "Shipped the B2B platform through agile sprints across web, mobile, and infrastructure workstreams, unblocking enterprise onboarding and waitlist access.",
                 "Serve active clients every week, including live translations for Jummah (Friday congregational prayers), so real users depend on low-latency, reliable translation in production."
             ],
+            "technical": [ // Bullets for the technical resume (/resume). Required: use [] to hide this job from that page. Wrap words in ** to make them bold.
+                "Cut average response time by **20%** by caching **PostgreSQL** queries in **Redis**."
+            ],
+            "nonTechnical": [ // Bullets for the plain-English resume (/resume/overview). Required: use [] to hide this job from that page.
+                "Built a booking app with **React** and **Node.js** so customers could reserve a table without calling."
+            ],
+            "internship": { // Optional: add this if you interned here first. The job then shows as "(Intern to Full-Time)", starting from this date.
+                "start": "2026-01"
+            },
             "metrics": [
                 "50+ languages supported",
                 "15 enterprise clients",

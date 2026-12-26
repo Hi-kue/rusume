@@ -6,9 +6,9 @@
 # cargo's target/, the staged dist/ for Cloudflare
 # Pages, and Wrangler's local .wrangler/ state.
 #
-# Compat: Linux AND
+# Compat: Linux             AND
 #         macOS (Bash 3.2+) AND
-#         WSL AND
+#         Windows WSL       AND
 #         Git Bash (Windows)
 # Current File: clean.sh
 # Commands: [--dry-run] [--yes|-y] [--help|-h]

@@ -1,25 +1,34 @@
-/**
- * SHORT README
- *
- * Welcome to the main file for the rusume!
- *
- * This file contains most of the init functions and logic
- * that is outside of types and
- * This is it.
- * A simple main.rs file that defines your HTML and content.
- *
- * All you need to edit if you want to restructure how the
- * resume is presented and what exactly you want on there
- * or redact. In order to build and test any of this after
- * your changes, simply type 'make test' or 'make build'
- * for each respective task.
- */
-use maud::{DOCTYPE, Html, HtmlLazy, html};
+//! SHORT README
+//!
+//! Welcome to the main file for rusume!
+//!
+//! This file contains the starting point of
+//! the entire codebase. It loads the
+//! candidate.json file and stops with an
+//! error if something is wrong with it. Here
+//! is where to go for everything else:
+//!
+//! 1. Change what your resume says within `candidate.json`;
+//! 2. Change how the pages are laid out or add pages in `src/pages.rs`.
+//! 3. Test your changes using `make test`.
+//! 4. Run rusume using `cargo run` or `make run`.
+use std::{path::Path, process::ExitCode};
 
-fn main() {
-    let name = "Lyra";
-    let template = html! {
-        p { "Hi, " (name) "!" }
-    };
-    println!("{}", template.into_string()); // This works returns Hi Lyra  in <p> tags!
+use rusume::io;
+
+fn run() -> Result<(), String> {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let candidate = io::load(&root.join("candidate.json"))?;
+    println!("Loaded {} jobs.", candidate.experience.len());
+    Ok(())
+}
+
+fn main() -> ExitCode {
+    match run() {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("error: {e}");
+            ExitCode::FAILURE
+        }
+    }
 }

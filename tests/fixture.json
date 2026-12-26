@@ -1,0 +1,63 @@
+{
+    "profile": {
+        "fullName": "Test Person",
+        "headline": "Software Engineer",
+        "location": "Mississauga, ON, Canada",
+        "email": "private@example.com",
+        "phone": "+1 555-0100",
+        "publicEmail": "contact@example.dev",
+        "links": {
+            "linkedin": "https://linkedin.example/tp",
+            "github": "https://github.example/tp",
+            "personalSite": "https://site.example/"
+        },
+        "workAuthorization": { "resumeText": "Authorized to work in Canada" }
+    },
+    "skills": {
+        "languages": ["Rust", "Go"],
+        "backend": [],
+        "databases": [],
+        "frontend": [],
+        "cloudInfrastructure": ["Docker"],
+        "aiData": [],
+        "toolsPractices": []
+    },
+    "experience": [
+        {
+            "company": "Acme & Co",
+            "title": "Software Engineer",
+            "start": "2026-05",
+            "end": "present",
+            "location": "Remote",
+            "technical": ["Cut latency by **40%** <fast>"],
+            "nonTechnical": ["Built an app with **React** so people save time"]
+        },
+        {
+            "company": "Techonly Inc",
+            "title": "Fellow",
+            "start": "2024-07",
+            "end": "2025-03",
+            "location": "NY",
+            "technical": ["Deep bullet"],
+            "nonTechnical": []
+        },
+        {
+            "company": "Connectome",
+            "title": "Software Engineer",
+            "start": "2025-08",
+            "end": "2026-03",
+            "location": "New York, NY",
+            "technical": ["Agent bullet"],
+            "nonTechnical": ["Care bullet"],
+            "internship": { "start": "2025-05" }
+        }
+    ],
+    "education": [
+        {
+            "school": "Centennial College",
+            "location": "Toronto, ON, Canada",
+            "degree": "Advanced Diploma",
+            "graduated": "2025-08"
+        }
+    ]
+}

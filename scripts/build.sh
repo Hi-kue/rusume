@@ -7,9 +7,9 @@
 # dist/, the directory Cloudflare Pages serves (SEE:
 # pages_build_output_dir in wrangler.toml).
 #
-# Compat: Linux AND
+# Compat: Linux             AND
 #         macOS (Bash 3.2+) AND
-#         WSL AND
+#         Windows WSL       AND
 #         Git Bash (Windows)
 # Current File: build.sh
 # Commands: [--skip-checks] [--dry-run] [--help|-h]

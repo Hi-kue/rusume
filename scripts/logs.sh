@@ -10,9 +10,10 @@
 # more professional during development and debug
 # sessions.
 #
-# Compat: Linux AND
+# Compat: Linux             AND
 #         macOS (Bash 3.2+) AND
-#         WSL
+#         Windows WSL       AND
+#         Git Bash (Windows)
 # Current File: logs.sh
 # Commands: info, warn, error, success, debug
 # *=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*

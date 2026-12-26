@@ -9,6 +9,10 @@
 # when trying to run them manually.
 #
 # Current File: enable.sh
+# Compat: Linux             AND
+#         macOS (Bash 3.2+) AND
+#         Windows WSL       AND
+#         Git Bash (Windows)
 # Commands: N/A
 # *=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
 
