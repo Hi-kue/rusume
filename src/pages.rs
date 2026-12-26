@@ -8,19 +8,14 @@
 //! need to touch any Rust to change it. Here
 //! are the pages and where they live:
 //!
-//! Home page, links to both resumes.
+//! 1. The home page lives within `/`.
+//! 2. The technical resume page (for engineers) lives within `/resume`
+//! 3. The non technical resume page (for non engineers) lives within `/resume/overview`
 //!
-//! $ /
-//!
-//! Technical resume, for engineers.
-//!
-//! $ /resume
-//!
-//! Non-technical resume, for recruiters.
-//!
-//! $ /resume/overview
-//!
-//! Test your changes.
+//! When you make any updates to the pages
+//! that exist within this file, consider
+//! properly testing if your changes are
+//! going to run with the following:
 //!
 //! $ make test
 use maud::{DOCTYPE, Html, html};

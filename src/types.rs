@@ -78,9 +78,9 @@ pub struct Experience {
     pub start: String,
     pub end: String,
     pub location: String,
-    /// Bullets for /resume. An empty list hides the job from that page.
+    /// NOTE: Bullets for /resume, and empty list will hide the job from the page.
     pub technical: Vec<String>,
-    /// Bullets for /resume/overview. An empty list hides the job from that page.
+    /// NOTE: Bullets for /resume/overview, and empty list will hide the job from the page.
     pub non_technical: Vec<String>,
     pub internship: Option<Internship>,
 }

@@ -20,6 +20,7 @@ fn run() -> Result<(), String> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let candidate = io::load(&root.join("candidate.json"))?;
     println!("Loaded {} jobs.", candidate.experience.len());
+    io::write_site(root, &[])?; // NOTE: Pages should be written here from pages.rs.
     Ok(())
 }
 

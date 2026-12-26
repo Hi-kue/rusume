@@ -30,6 +30,8 @@
 //! $ make deploy
 use std::{fs, path::Path};
 
+use maud::Html;
+
 use crate::types::Candidate;
 
 /// NOTE: Loads and reads the candidate.json file into structured types.rs file.
@@ -38,4 +40,38 @@ pub fn load(path: &Path) -> Result<Candidate, String> {
     // NOTE: Some Windows editors save a byte order mark, which serde_json rejects.
     let json = text.trim_start_matches('\u{feff}');
     serde_json::from_str(json).map_err(|e| format!("{}: {e}", path.display()))
+}
+
+/// NOTE:
+/// Copies what exists inside public/ into dist/ dir during make deploy/run,
+/// then writes the pages, so public/css/styles.css is served at /css/styles.css.
+pub fn write_site(root: &Path, pages: &[(&str, Html)]) -> Result<(), String> {
+    let dist = root.join("dist");
+    copy_dir(&root.join("public"), &dist)?;
+    for (name, page) in pages {
+        let path = dist.join(name);
+        if let Some(folder) = path.parent() {
+            fs::create_dir_all(folder).map_err(|e| format!("{}: {e}", folder.display()))?;
+        }
+        fs::write(&path, page.clone().into_string())
+            .map_err(|e| format!("{}: {e}", path.display()))?;
+    }
+    Ok(())
+}
+
+fn copy_dir(from: &Path, to: &Path) -> Result<(), String> {
+    let entries = fs::read_dir(from).map_err(|e| format!("{}: {e}", from.display()))?;
+    fs::create_dir_all(to).map_err(|e| format!("{}: {e}", to.display()))?;
+    for entry in entries {
+        let source = entry
+            .map_err(|e| format!("{}: {e}", from.display()))?
+            .path();
+        let target = to.join(source.file_name().unwrap_or_default());
+        if source.is_dir() {
+            copy_dir(&source, &target)?;
+        } else {
+            fs::copy(&source, &target).map_err(|e| format!("{}: {e}", source.display()))?;
+        }
+    }
+    Ok(())
 }
